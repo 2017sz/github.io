@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>520专属告白</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            background: linear-gradient(135deg,#ff7eb3,#ff758c);
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            font-family:"微软雅黑",sans-serif;
+            color:#fff;
+            padding:20px;
+            transition: all 0.8s ease-in-out;
+            overflow: hidden;
+            animation: bgShake 8s ease-in-out infinite alternate;
+        }
+        @keyframes bgShake{
+            0%{background-position:0% 50%;}
+            100%{background-position:100% 50%;}
+        }
+        body.active{
+            background: linear-gradient(135deg,#e8c8ff,#c9b4f0);
+            animation: none;
+        }
+        .title{
+            font-size:28px;
+            margin-bottom:30px;
+            text-shadow:0 2px 10px rgba(0,0,0,0.2);
+            animation: titleBounce 2s ease infinite;
+        }
+        @keyframes titleBounce{
+            0%,100%{transform: translateY(0);}
+            50%{transform: translateY(-8px);}
+        }
+        .tip{
+            font-size:16px;
+            margin-bottom:25px;
+            opacity:0.9;
+            animation: fadeIn 1.5s ease;
+        }
+        .input-box{
+            width:85%;
+            height:50px;
+            border:none;
+            border-radius:50px;
+            padding:0 20px;
+            font-size:16px;
+            outline:none;
+            margin-bottom:20px;
+            animation: breathe 3s ease-in-out infinite;
+        }
+        @keyframes breathe{
+            0%,100%{box-shadow:0 0 8px #fff;}
+            50%{box-shadow:0 0 20px #fff;}
+        }
+        .btn{
+            width:85%;
+            height:50px;
+            background:#fff;
+            color:#ff5e7d;
+            border:none;
+            border-radius:50px;
+            font-size:17px;
+            font-weight:bold;
+            cursor:pointer;
+            animation: heartBeat 1.2s infinite alternate;
+            transition: 0.3s;
+        }
+        @keyframes heartBeat{
+            0%{transform:scale(1);}
+            100%{transform:scale(1.05);}
+        }
+        .msg-box{
+            margin-top:30px;
+            font-size:18px;
+            text-align:center;
+            line-height:1.8;
+            display:none;
+            background:rgba(255,255,255,0.35);
+            padding:25px 20px;
+            border-radius:20px;
+            backdrop-filter: blur(5px);
+            animation: popShow 1s cubic-bezier(0.17,0.67,0.83,0.67);
+        }
+        @keyframes popShow{
+            0%{opacity:0;transform: scale(0.5) translateY(20px);}
+            100%{opacity:1;transform: scale(1) translateY(0);}
+        }
+        .fall-words{
+            position:fixed;
+            color:rgba(255,255,255,0.9);
+            font-size:14px;
+            white-space: nowrap;
+            animation: wordFall 7s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes wordFall{
+            0%{top:-5%;opacity:0;transform: rotate(-5deg);}
+            20%{opacity:1;}
+            80%{opacity:1;}
+            100%{top:105vh;opacity:0;transform: rotate(5deg);}
+        }
+        .love-heart{
+            position: fixed;
+            color: #ff4d79;
+            font-size: 20px;
+            animation: heartDrop 6s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes heartDrop{
+            0%{top:-10%;opacity:0;transform:scale(0.5) rotate(0deg);}
+            30%{opacity:1;}
+            100%{top:100vh;opacity:0;transform:scale(1.2) rotate(360deg);}
+        }
+        .flower{
+            position:fixed;
+            color:#ffb6c1;
+            font-size:12px;
+            animation: flowerFall 6s linear infinite;
+            pointer-events:none;
+        }
+        @keyframes flowerFall{
+            0%{top:-10%;opacity:0;transform:rotate(0deg);}
+            20%{opacity:1;}
+            100%{top:100vh;opacity:0;transform:rotate(360deg);}
+        }
+        .star{
+            position:fixed;
+            color:#fff;
+            font-size:10px;
+            animation: starFall 5s linear infinite;
+            pointer-events:none;
+        }
+        @keyframes starFall{
+            0%{top:-10%;opacity:0;}
+            20%{opacity:1;}
+            100%{top:100vh;opacity:0;}
+        }
+        @keyframes fadeIn{
+            from{opacity:0;}
+            to{opacity:0.9;}
+        }
+    </style>
+</head>
+<body>
+    <h2 class="title">💌 520专属告白秘境</h2>
+    <p class="tip">输入专属暗号解锁满心温柔</p>
+    <input type="text" class="input-box" id="pwd" placeholder="请输入专属暗号">
+    <button class="btn" onclick="openLove()">解锁专属祝福</button>
+    <div class="msg-box" id="loveText">
+        520快乐，曹志民先生❤️<br>
+        世间风光万千，皆不及你眉眼<br>
+        有幸相逢，满心倾慕<br>
+        愿岁岁年年，深情不负<br>
+        往后余生，温良相伴，爱意绵长
+    </div>
+
+<script>
+const loveWords = [
+    "遇见你，万般温柔皆有归处","清风遇明月，我恰好遇见你",
+    "山野万里，心悦皆是于你","岁岁安然，唯愿与君相伴",
+    "目光所及，满心皆是欢喜","平淡朝夕，偏爱只予一人",
+    "人间烟火，有幸与你共度","心之所向，皆是你的模样",
+    "流年不语，深情暗自藏心","微风寄意，悄悄诉说心意",
+    "三生有幸，得以与君相逢","朝暮岁岁，期许岁岁相依",
+    "满心温柔，尽数赠予于你","世事浮沉，唯你最是心安",
+    "浅浅欢喜，深深中意于你","烟火人间，相逢即是圆满",
+    "温风不语，爱意藏于日常","听闻远方有你，动身跋涉千里",
+    "承蒙相遇，此生万般足矣","心有千千结，结结皆是你",
+    "漫漫人生路，愿与君同行","万般皆过客，唯你是初心",
+    "借一缕清风，寄一寸相思","朝夕皆温柔，万事皆可期",
+    "不负时光，不负满心欢喜","世间千万景，独独偏爱你",
+    "岁月安然，因你皆是晴朗","淡淡情愫，藏尽满心温柔",
+    "前路漫漫，愿伴君岁岁年年","一念倾心，岁岁难以忘怀",
+    "山河辽阔，不及你半分温柔","风月皆好看，唯独你难忘",
+    "爱意无声，尽数藏于心底","有幸识君，胜却人间无数",
+    "往后朝夕，静待岁岁情深"
+];
+
+let t1=t2=t3=t4=null;
+
+function createFallWord(){
+    let d=document.createElement('div');d.className='fall-words';
+    d.innerText=loveWords[Math.floor(Math.random()*loveWords.length)];
+    d.style.left=Math.random()*95+'vw';document.body.appendChild(d);
+    setTimeout(()=>d.remove(),7000);
+}
+function createHeart(){
+    let d=document.createElement('div');d.className='love-heart';d.innerHTML='❤';
+    d.style.left=Math.random()*100+'vw';document.body.appendChild(d);
+    setTimeout(()=>d.remove(),6000);
+}
+function createFlower(){
+    let d=document.createElement('div');d.className='flower';d.innerHTML='❀';
+    d.style.left=Math.random()*100+'vw';document.body.appendChild(d);
+    setTimeout(()=>d.remove(),6000);
+}
+function createStar(){
+    let d=document.createElement('div');d.className='star';d.innerHTML='✦';
+    d.style.left=Math.random()*100+'vw';document.body.appendChild(d);
+    setTimeout(()=>d.remove(),5000);
+}
+
+function openLove(){
+    let v=document.getElementById('pwd').value.trim();
+    if(v==='馋嘴猫'){
+        document.body.classList.add('active');
+        document.getElementById('loveText').style.display='block';
+        t1=setInterval(createFallWord,400);
+        t2=setInterval(createHeart,350);
+        t3=setInterval(createFlower,500);
+        t4=setInterval(createStar,400);
+    }else{
+        alert('暗号不对哦，再试试吧~');
+        document.body.classList.remove('active');
+        document.getElementById('loveText').style.display='none';
+        clearInterval(t1);clearInterval(t2);clearInterval(t3);clearInterval(t4);
+    }
+}
+</script>
+</body>
+</html>
